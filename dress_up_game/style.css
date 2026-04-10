@@ -1,0 +1,355 @@
+:root {
+    --primary: #ff007f; /* Ярко-розовый Bratz */
+    --secondary: #9d00ff; /* Фиолетовый неон */
+    --accent: #00f0ff; /* Голубой неон */
+    --bg-dark: #0a0a0a;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-light: #ffffff;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    background: radial-gradient(circle at top, #2a0033 0%, var(--bg-dark) 100%);
+    color: var(--text-light);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Верхняя панель */
+.task-bar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-bar::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,0,127,0.1), transparent);
+    animation: shine 4s infinite linear;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%); }
+    100% { transform: translateX(100%) translateY(100%); }
+}
+
+.task-info h1 {
+    margin: 0 0 10px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.task-info p {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.tags {
+    display: flex;
+    gap: 10px;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--accent);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.glow-btn {
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.glow-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 0, 127, 0.6), 0 0 15px rgba(157, 0, 255, 0.6);
+}
+
+/* Основной контент (Lookbook и Гардероб) */
+.main-content {
+    display: flex;
+    gap: 30px;
+    flex: 1;
+    min-height: 0; /* Для работы overflow */
+}
+
+/* Lookbook Секуция */
+.lookbook-section {
+    flex: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.lookbook-board {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.model-container {
+    height: 90%;
+    max-height: 800px;
+    z-index: 5;
+}
+
+.model-container img {
+    height: 100%;
+    object-fit: contain;
+}
+
+.collage-slots {
+    position: absolute;
+    width: 100%;
+    height: 90%;
+    max-height: 800px;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+}
+
+.slot {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto; /* Включаем мышь для перетаскивания! */
+    cursor: grab;
+    z-index: 10;
+}
+
+.slot:active { cursor: grabbing; }
+
+.slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+}
+
+/* Выравнивание по центру манекена. Вы можете подвинуть её мышкой и скроллом! */
+#slot-hair { top: 2%; left: 50%; transform: translateX(-50%); width: 180px; height: 180px; z-index: 15;}
+#slot-headwear { top: -5%; left: 50%; transform: translateX(-50%); width: 160px; height: 160px; z-index: 16;}
+#slot-makeup { top: 12%; left: 50%; transform: translateX(-50%); width: 80px; height: 80px; z-index: 14;}
+#slot-top { top: 22%; left: 50%; transform: translateX(-50%); width: 220px; height: 220px; z-index: 12;}
+#slot-warm { top: 22%; left: 50%; transform: translateX(-50%); width: 300px; height: 300px; z-index: 13;}
+#slot-bottom { top: 43%; left: 50%; transform: translateX(-50%); width: 220px; height: 250px; z-index: 11;}
+#slot-bag { top: 40%; left: 30%; width: 150px; height: 150px; z-index: 20;}
+#slot-shoes { bottom: 0%; left: 50%; transform: translateX(-50%); width: 200px; height: 200px; z-index: 10;}
+
+
+/* Гардероб */
+.wardrobe-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.categories-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--glass-border);
+    scrollbar-width: none;
+}
+
+.categories-tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    background: var(--glass-border);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+}
+
+.items-grid {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    padding-right: 5px;
+}
+
+.items-grid::-webkit-scrollbar {
+    width: 6px;
+}
+.items-grid::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 3px;
+}
+
+.item-card {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    aspect-ratio: 1;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+    padding: 10px;
+    position: relative;
+}
+
+.item-card img {
+    max-width: 100%;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+.item-card p {
+    margin: 5px 0 0 0;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 5px 15px rgba(0, 240, 255, 0.2);
+}
+
+.item-card.selected {
+    background: rgba(255, 0, 127, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+}
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal:not(.hidden) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a0022, #000);
+    border: 2px solid var(--primary);
+    border-radius: 30px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 0, 127, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal:not(.hidden) .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-top: 0;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    font-size: 3rem;
+    font-weight: bold;
+    box-shadow: 0 0 30px rgba(255,0,127,0.3) inset, 0 0 30px rgba(255,0,127,0.3);
+}
+
+#score-message {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bratz Style Dress Up</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        
+        <!-- Верхняя панель с заданием -->
+        <header class="task-bar">
+            <div class="task-info">
+                <h1>Задание</h1>
+                <p id="task-description">Загрузка задания...</p>
+                <div class="tags">
+                    <span id="task-season" class="tag">Сезон</span>
+                    <span id="task-palette" class="tag">Палитра</span>
+                </div>
+            </div>
+            <button id="finish-btn" class="glow-btn">Оценить наряд</button>
+        </header>
+
+        <main class="main-content">
+            <!-- Левая колонка: Lookbook (Модель + коллаж наряда) -->
+            <section class="lookbook-section">
+                <div class="lookbook-board">
+                    <div class="model-container">
+                        <img id="base-model" src="assets/bratz_base_model_1775668327739.png" alt="Base Model" loading="lazy">
+                    </div>
+                    <!-- Слоты для выбранных вещей (коллаж вокруг модели) -->
+                    <div class="collage-slots">
+                        <div class="slot" id="slot-top"><img src="" alt="" style="display:none"></div>
+                        <div class="slot" id="slot-bottom"><img src="" alt="" style="display:none"></div>
+                        <div class="slot" id="slot-warm"><img src="" alt="" style="display:none"></div>
+                        <div class="slot" id="slot-shoes"><img src="" alt="" style="display:none"></div>
+                        <div class="slot" id="slot-bag"><img src="" alt="" style="display:none"></div>
+                        <div class="slot" id="slot-makeup"><img src="" alt="" style="display:none"></div>
+                        <div class="slot" id="slot-hair"><img src="" alt="" style="display:none"></div>
+                        <div class="slot" id="slot-headwear"><img src="" alt="" style="display:none"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Правая колонка: Гардероб (вкладки и элементы) -->
+            <section class="wardrobe-section">
+                <!-- Вкладки категорий -->
+                <div class="categories-tabs" id="categories-tabs">
+                    <!-- Заполняется через JS -->
+                </div>
+                
+                <!-- Грид с предметами -->
+                <div class="items-grid" id="items-grid">
+                    <!-- Заполняется через JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Модальное окно оценки -->
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Результат!</h2>
+                <div class="score-circle">
+                    <span id="score-text">0%</span>
+                </div>
+                <p id="score-message">Потрясающе!</p>
+                <button id="next-task-btn" class="glow-btn">Новое задание</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
